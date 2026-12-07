@@ -9,7 +9,7 @@ parameters:
 		- .
 	excludePaths:
 		- .phpstan
-		- node_modules
+		- node_modules (?)
 		- tests
 		- vendor
 	bootstrapFiles:
