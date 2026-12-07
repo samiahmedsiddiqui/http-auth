@@ -8,6 +8,7 @@
     <exclude-pattern>*/node_modules/*</exclude-pattern>
     <exclude-pattern>*/vendor/*</exclude-pattern>
     <exclude-pattern>index.php</exclude-pattern>
+    <exclude-pattern>.phpstan/*</exclude-pattern>
 
     <!-- Only check PHP files. -->
     <arg name="extensions" value="php"/>
@@ -24,8 +25,22 @@
     <!-- Run against the PHPCompatibilityWP ruleset. -->
     <rule ref="PHPCompatibilityWP"/>
 
-		<!-- Run against the WordPress ruleset. -->
+    <!-- Run against the WordPress ruleset, for the WordPress versions the plugin supports. -->
+    <config name="minimum_wp_version" value="4.9"/>
     <rule ref="WordPress"/>
+
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="http-auth"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- Test files follow the WordPress core test-*.php naming. -->
+    <rule ref="WordPress.Files.FileName.InvalidClassFileName">
+        <exclude-pattern>tests/*</exclude-pattern>
+    </rule>
 
     <!-- Check for cross-version support for PHP 7.2 and higher. -->
     <config name="testVersion" value="7.2-"/>

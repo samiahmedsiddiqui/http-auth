@@ -1,20 +1,41 @@
-name: Deploy to WordPress.org
+# Managed by wp-plugin-tools; changes are overwritten by bin/sync. https://github.com/samiahmedsiddiqui/wp-plugin-tools
+name: Deploy
 
-# Runs when a version tag like v1.1.0 is pushed.
 on:
-  push:
-    tags: ['v*']
+  release:
+    types: [ published ]
+  # A pull request that changes this file runs a dry run, so it's tested before it's merged.
+  pull_request:
+    paths: [ ".github/workflows/deploy.yml" ]
+  # Redeploys an existing release tag, e.g. after a failed run, or checks one with a dry run.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to deploy (e.g. v1.2.3)'
+        required: true
+      dry-run:
+        description: 'Dry run: check and build everything, but publish nothing'
+        type: boolean
+        default: false
 
-permissions:
-  contents: read
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions: {}
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
-        env:
-          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
-          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-          SLUG: http-auth
+    name: Deploy
+    # Pre-releases stay on GitHub only.
+    if: ${{ github.event_name != 'release' || ! github.event.release.prerelease }}
+    uses: samiahmedsiddiqui/wp-plugin-tools/.github/workflows/deploy.yml@v1
+    with:
+      tag: ${{ inputs.tag }}
+      dry-run: ${{ inputs.dry-run || false }}
+    secrets:
+      SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+      SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+    permissions:
+      # Lets the job attach the plugin zip to the release.
+      contents: write
