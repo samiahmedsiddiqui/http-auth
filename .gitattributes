@@ -11,6 +11,7 @@ package.json      export-ignore
 package-lock.json export-ignore
 README.md         export-ignore
 scripts           export-ignore
+design            export-ignore
 
 # Development files; not part of the plugin zip (wp-plugin-tools).
 build.mjs            export-ignore

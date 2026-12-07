@@ -1,6 +1,13 @@
 # HTTP Auth
 
-HTTP Basic Authentication for WordPress: protect admin pages on production and complete staging or development sites, per site and multisite ready.
+![HTTP Auth](https://raw.githubusercontent.com/samiahmedsiddiqui/http-auth/main/.github/assets/banner.png)
+
+Password-protect WordPress admin pages, staging and dev sites.
+
+[![WordPress.org version](https://img.shields.io/wordpress/plugin/v/http-auth)](https://wordpress.org/plugins/http-auth/)
+[![CI](https://github.com/samiahmedsiddiqui/http-auth/actions/workflows/ci.yml/badge.svg)](https://github.com/samiahmedsiddiqui/http-auth/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/samiahmedsiddiqui/http-auth)](license.txt)
+[![Downloads](https://img.shields.io/wordpress/plugin/dt/http-auth)](https://wordpress.org/plugins/http-auth/advanced/)
 
 [WordPress.org](https://wordpress.org/plugins/http-auth/) · [Support forum](https://wordpress.org/support/plugin/http-auth/) · [Packagist](https://packagist.org/packages/samiahmedsiddiqui/http-auth)
 
