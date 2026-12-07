@@ -14,17 +14,40 @@
 		"node": ">=22.13"
 	},
 	"scripts": {
-		"build": "node scripts/build-css.js",
+		"build": "node build.mjs",
 		"version": "node scripts/sync-version.js && npm run build && git add http-auth.php readme.txt assets/css",
 		"format:fix": "npm run format:css:fix",
 		"format:css:fix": "stylelint \"assets/**/*.css\" --fix",
-		"lint": "npm run lint:css",
-		"lint:css": "stylelint \"assets/**/*.css\""
+		"lint": "npm run lint:css && npm run lint:js",
+		"lint:css": "stylelint '**/*.css' --allow-empty-input",
+		"lint:fix": "npm run lint:css:fix && npm run lint:js:fix",
+		"lint:css:fix": "stylelint '**/*.css' --allow-empty-input --fix",
+		"lint:js": "eslint .",
+		"lint:js:fix": "eslint . --fix",
+		"env:start": "wp-env start",
+		"env:stop": "wp-env stop",
+		"test:php": "wp-env run cli --env-cwd=wp-content/plugins/http-auth vendor/bin/phpunit"
 	},
 	"devDependencies": {
-		"@wordpress/stylelint-config": "27.2.0",
-		"clean-css": "5.3.3",
+		"@wordpress/stylelint-config": "27.3.0",
 		"stylelint": "17.16.0",
-		"stylelint-scss": "7.2.0"
+		"stylelint-scss": "7.2.0",
+		"@wordpress/env": "12.3.0",
+		"@wordpress/eslint-plugin": "29.0.0",
+		"esbuild": "0.28.2",
+		"eslint": "10.16.0",
+		"globals": "17.15.0"
+	},
+	"private": true,
+	"overrides": {
+		"isomorphic-git": "^1.38.8",
+		"qs": "^6.16.1",
+		"rimraf": {
+			"glob": {
+				".": "^14.0.6",
+				"minimatch": "^11.0.8"
+			}
+		},
+		"ws": "^8.23.0"
 	}
 }

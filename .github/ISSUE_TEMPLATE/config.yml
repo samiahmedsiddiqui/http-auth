@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support forum
+    url: https://wordpress.org/support/plugin/http-auth/
+    about: Questions and help with setting up the plugin.

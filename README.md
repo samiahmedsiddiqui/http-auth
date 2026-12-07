@@ -46,7 +46,7 @@ define( 'HTTP_AUTH_SITE_URLS', array( 'example.com', 'staging.example.com', 'dev
 
 ## Development
 
-Requirements: PHP 7.2+, Composer, Node 22.13+ (see `.nvmrc`).
+Requirements: PHP 7.4+ and Composer for the tooling (the plugin runs on PHP 7.2+), Node 22.13+ (see `.nvmrc`), and Docker for the PHPUnit tests.
 
 ```bash
 composer install
@@ -57,11 +57,14 @@ npm ci
 |---|---|
 | `composer lint` | PHP coding standards (WPCS, PHPCompatibility) |
 | `composer format` | Fix coding standards automatically |
-| `npm run lint:css` | Stylelint |
+| `composer analyse` | PHPStan |
+| `npm run lint` | Stylelint and ESLint |
 | `npm run build` | Minify `assets/css/*.css` |
+| `npm run env:start` | Start WordPress in Docker with `@wordpress/env` |
+| `npm run test:php` | PHPUnit integration tests (needs `env:start`) |
 | `npm version <x.y.z>` | Update the version everywhere and rebuild |
 
-CI checks PHP syntax on 7.2 to 8.5, coding standards, stylelint and that the minified CSS is up to date. Every pull request gets a WordPress Playground preview button. Pushing a `v*` tag deploys to WordPress.org.
+CI runs through the shared workflows in [wp-plugin-tools](https://github.com/samiahmedsiddiqui/wp-plugin-tools), configured in `.wp-plugin-tools.json`: PHP syntax on 7.2 to 8.5, coding standards, PHPStan, stylelint, ESLint, a check that the minified CSS is up to date, PHPUnit and Plugin Check. Every pull request gets a WordPress Playground preview button. Publishing a GitHub release deploys to WordPress.org.
 
 ## Bug reports
 

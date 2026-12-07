@@ -1,0 +1,47 @@
+{
+	"slug": "http-auth",
+	"name": "HTTP Auth",
+	"mainFile": "http-auth.php",
+	"textDomain": "http-auth",
+	"requires": {
+		"wp": "4.9",
+		"php": "7.2"
+	},
+	"build": [
+		{
+			"src": "assets/css",
+			"out": "assets/css",
+			"ext": "css",
+			"versioned": false
+		}
+	],
+	"tests": {
+		"matrix": [
+			{
+				"wp": "5.9",
+				"php": "7.4"
+			},
+			{
+				"wp": "latest",
+				"php": "7.4"
+			},
+			{
+				"wp": "latest",
+				"php": "8.4"
+			}
+		]
+	},
+	"lint": {
+		"phpSyntax": [ "7.2", "7.4", "8.0", "8.1", "8.2", "8.3", "8.4", "8.5" ]
+	},
+	"versionFiles": [
+		{
+			"file": "http-auth.php",
+			"pattern": "define\\( 'HTTP_AUTH_VERSION', '([^']+)' \\);"
+		}
+	],
+	"preview": {
+		"landingPage": "/wp-admin/options-general.php?page=http-auth-settings",
+		"description": "Opens the HTTP Auth settings screen."
+	}
+}

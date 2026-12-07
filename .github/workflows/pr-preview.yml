@@ -1,0 +1,22 @@
+# Managed by wp-plugin-tools; changes are overwritten by bin/sync. https://github.com/samiahmedsiddiqui/wp-plugin-tools
+name: PR Preview
+
+# pull_request, as GitHub blocks pull_request_target on public repositories.
+# Fork and Dependabot pull requests get a read-only token, so the shared workflow skips them.
+on:
+  pull_request:
+    types: [ opened, synchronize, reopened, edited ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  preview:
+    name: Playground
+    uses: samiahmedsiddiqui/wp-plugin-tools/.github/workflows/pr-preview.yml@v1
+    permissions:
+      contents: read
+      pull-requests: write
