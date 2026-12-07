@@ -40,4 +40,5 @@ Object.entries(replacements).forEach(([file, rules]) => {
 	fs.writeFileSync(filePath, content);
 });
 
+// eslint-disable-next-line no-console
 console.log(`Synced version ${version}`);
