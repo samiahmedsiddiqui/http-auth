@@ -3,7 +3,7 @@ Contributors: sasiddiqui
 Tags: http auth, basic auth, password protect, staging, brute force
 Requires at least: 4.9
 Requires PHP: 7.2
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.1.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -20,6 +20,17 @@ Use it to:
 * **Hide development and staging sites** from visitors and search engines by protecting every page.
 * **Use one database everywhere.** Choose the protection for each site URL, so production, staging and dev each get the right protection, even after your host copies the site between environments.
 
+= Example setup =
+
+One database shared by production, staging and dev, with these rows in the Sites tab:
+
+* `example.com`: Admin Site
+* `staging.example.com`: Complete Site
+* `*.dev.example.com`: Complete Site
+* Any other site: None
+
+Production asks for a password on the login and admin pages only, while staging and every dev site are fully private. After your host copies the database between them, each environment still gets its own protection.
+
 = Features =
 
 * **Sites:** set None, Admin Site or Complete Site for each site URL, with wildcards like `*.example.com` and a default for any other site.
@@ -31,11 +42,11 @@ Use it to:
 * **Secure storage:** passwords are hashed, never stored or shown in plain text.
 * **Works with caching, WP-Cron and WP-CLI:** protected pages are not cached, and cron and CLI requests are never blocked.
 
-=== Help Us Improve! ===
+= Help Us Improve! =
 
 If you are happy with the plugin, please [leave a review on WordPress.org](https://wordpress.org/support/plugin/http-auth/reviews/?rate=5#new-post). Your feedback keeps it improving.
 
-=== Bug Reports ===
+= Bug Reports =
 
 Bug reports are welcome on [GitHub](https://github.com/samiahmedsiddiqui/http-auth/issues). For questions and help, please use the [support forum](https://wordpress.org/support/plugin/http-auth/).
 
@@ -160,17 +171,17 @@ Use the `http_auth_is_protected_request` filter and return `false` for the reque
 * Upgrades from 0.3.x and 1.0.x keep the existing settings, and rolling back to 1.0.x keeps working.
 * Requires PHP 7.2.
 
-= 1.0.1 - Dec 23, 24 =
+= 1.0.1 - Dec 23, 2024 =
 
 Fix minor WPCS issues and change text for better understanding.
 
 = 1.0.0 - July 28, 2023 =
 
-	* Fix WPCS issues
+* Fix WPCS issues
 
 = Earlier versions =
 
-	* For the changelog of earlier versions, please refer to the separate changelog.txt file.
+* For the changelog of earlier versions, please refer to the separate changelog.txt file.
 
 == Upgrade Notice ==
 
