@@ -43,5 +43,9 @@
 	"preview": {
 		"landingPage": "/wp-admin/options-general.php?page=http-auth-settings",
 		"description": "Opens the HTTP Auth settings screen."
+	},
+	"images": {
+		"tagline": "Password-protect admin, staging and dev sites",
+		"description": "Password-protect WordPress admin pages, staging and dev sites."
 	}
 }
