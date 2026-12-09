@@ -46,6 +46,7 @@
 	},
 	"images": {
 		"tagline": "Password-protect admin, staging and dev sites",
-		"description": "Password-protect WordPress admin pages, staging and dev sites."
+		"description": "Password-protect WordPress admin pages, staging and dev sites.",
+		"accent": "#F59E0B"
 	}
 }
