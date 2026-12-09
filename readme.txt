@@ -4,7 +4,7 @@ Tags: http auth, basic auth, password protect, staging, brute force
 Requires at least: 4.9
 Requires PHP: 7.2
 Tested up to: 7.2
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -154,7 +154,14 @@ Use the `http_auth_is_protected_request` filter and return `false` for the reque
 
 == Changelog ==
 
-= 1.1.0 =
+= 1.1.1 - Dec 9, 2026 =
+
+* New plugin icon and banners.
+* Clearer readme: how it works, an example setup for production, staging and dev, and troubleshooting.
+* Tested up to WordPress 7.2.
+* Translations are loaded by WordPress itself; the plugin no longer loads them.
+
+= 1.1.0 - Nov 23, 2026 =
 
 * Sites tab: choose None, Admin Site or Complete Site for each site URL, with wildcards and a default for other sites.
 * Site URLs can be defined in code with `HTTP_AUTH_SITE_URLS` or the `http_auth_site_urls` filter.
