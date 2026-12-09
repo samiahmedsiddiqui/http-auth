@@ -297,6 +297,7 @@ class HTTP_Auth_Frontend {
 	 */
 	private function prevent_caching() {
 		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- Name used by caching plugins.
 			define( 'DONOTCACHEPAGE', true );
 		}
 
