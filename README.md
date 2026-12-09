@@ -143,6 +143,7 @@ npm ci
 | `npm run env:start` | Start WordPress in Docker with `@wordpress/env` |
 | `npm run test:php` | PHPUnit integration tests (needs `env:start`) |
 | `npm version <x.y.z>` | Update the version everywhere and rebuild |
+| `node design/build.mjs` | Render the WordPress.org icons and banners, the README banner and the GitHub social preview with headless Chrome. Needs the brand fonts in `../brand-assets/fonts`. |
 
 CI runs through the shared workflows in [wp-plugin-tools](https://github.com/samiahmedsiddiqui/wp-plugin-tools), configured in `.wp-plugin-tools.json`: PHP syntax on 7.2 to 8.5, coding standards, PHPStan, stylelint, ESLint, a check that the minified CSS is up to date, PHPUnit and Plugin Check. Every pull request gets a WordPress Playground preview button. Publishing a GitHub release deploys to WordPress.org.
 
