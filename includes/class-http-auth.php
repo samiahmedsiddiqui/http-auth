@@ -51,6 +51,7 @@ final class HTTP_Auth {
 	 */
 	private function define( $name, $value ) {
 		if ( ! defined( $name ) ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.VariableConstantNameFound -- Only HTTP_AUTH_* constants.
 			define( $name, $value );
 		}
 	}
@@ -78,7 +79,6 @@ final class HTTP_Auth {
 	 * @access private
 	 */
 	private function init_hooks() {
-		add_action( 'plugins_loaded', array( $this, 'load_textdomain' ) );
 		add_action( 'init', array( 'HTTP_Auth_Config', 'maybe_upgrade' ), 1 );
 
 		register_activation_hook( HTTP_AUTH_FILE, array( __CLASS__, 'activate' ) );
@@ -105,22 +105,6 @@ final class HTTP_Auth {
 	 */
 	public static function deactivate() {
 		HTTP_Auth_Htaccess::remove_rules();
-	}
-
-	/**
-	 * Add textdomain hook for translation.
-	 *
-	 * @access public
-	 * @since  0.3
-	 */
-	public function load_textdomain() {
-		$dirname = rtrim( HTTP_AUTH_PATH, '/' );
-
-		load_plugin_textdomain(
-			'http-auth',
-			false,
-			wp_basename( $dirname ) . '/languages/'
-		);
 	}
 }
 
