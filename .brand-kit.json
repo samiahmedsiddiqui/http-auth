@@ -1,0 +1,13 @@
+{
+	"name": "HTTP Auth",
+	"platform": "wordpress",
+	"description": "Password-protect WordPress admin pages, staging and dev sites.",
+	"tagline": "Password-protect admin, staging and dev sites",
+	"accent": "#F59E0B",
+	"author": {
+		"name": "Sami Ahmed Siddiqui",
+		"url": "https://www.linkedin.com/in/sami-ahmed-siddiqui/"
+	},
+	"homepage": "https://wordpress.org/plugins/http-auth/",
+	"topics": [ "auth", "http-auth", "authentication", "http-authentication", "restrict-pages", "restrict-site", "login", "admin", "crawler", "crawl", "locked", "wordpress", "wordpress-plugin", "brute-force", "brute-force-attacks" ]
+}
