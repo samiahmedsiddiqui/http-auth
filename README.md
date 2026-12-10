@@ -1,5 +1,3 @@
-# HTTP Auth
-
 ![HTTP Auth](https://raw.githubusercontent.com/samiahmedsiddiqui/http-auth/main/.github/assets/banner.png)
 
 Password-protect WordPress admin pages, staging and dev sites.
